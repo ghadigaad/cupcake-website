@@ -1,0 +1,632 @@
+   /* Reset and Basic Styles */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style-type: none;
+            text-decoration: none;
+        }
+
+        html {
+            font-size: 62.5%;
+            font-family: 'Arial', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-size: 1.6rem;
+            background: #f89ad1;
+            color: #ff0095;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between; /* Changed */
+            align-items: center;
+            height: 10rem;
+            background-color: #ffebf3;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative; /* Needed for absolute positioning inside */
+            z-index: 100; /* Ensure header is above slider nav */
+            padding: 0 4rem; /* Added padding */
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #ff6b8b;
+            text-shadow: 2px 2px 0 #fff;
+
+        }
+
+        /* Cart Icon */
+        #cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            padding: 1rem;
+			margin-right:8%;
+        }
+
+        #cart-icon-container .bx-cart {
+            font-size: 4.5rem;
+            color: #ff6b8b;
+            transition: color 0.3s ease;
+        }
+
+        #cart-icon-container:hover .bx-cart {
+            color: #ff0095;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: 0.5rem;
+            right: 0;
+            background-color: #ff0095;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50%;
+            width: 23px;
+            height: 23px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1; /* Ensure text is vertically centered */
+        }
+
+
+        /* Swiper Section */
+        #tranding {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .title {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0 4rem;
+        }
+
+        .title h1 {
+            font-size: 3.5rem;
+            color: #ff0095;
+            text-align: center;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+        }
+
+        .tranding-slide {
+            padding: 2rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .tranding-slide-img {
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            transform-origin: center;
+            cursor: pointer; /* Indicate clickability */
+            position: relative; /* For potential overlays or icons */
+             background: #f89ad1; /* Added background color */
+        }
+
+        .tranding-slide-img img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover; /* Ensure image covers the area */
+        }
+
+        .swiper-slide {
+            width: 350px !important;
+            height: 400px !important;
+        }
+
+        .swiper-slide-active .tranding-slide-img {
+            transform: scale(1.15);
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.4); /* Optional shadow for active */
+            z-index: 10;
+        }
+
+        .swiper-slide-next .tranding-slide-img,
+        .swiper-slide-prev .tranding-slide-img {
+            transform: scale(0.9);
+            opacity: 0.8;
+        }
+
+        .swiper-slide-duplicate-next .tranding-slide-img,
+        .swiper-slide-duplicate-prev .tranding-slide-img {
+            transform: scale(0.85);
+            opacity: 0.7;
+        }
+
+        /* Swiper Navigation/Pagination */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: #ff6b8b !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            z-index: 20; /* Ensure nav is above non-active slides */
+        }
+
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: white !important;
+            transform: scale(1.1);
+        }
+
+        .swiper-button-next::after,
+        .swiper-button-prev::after {
+            font-size: 2rem !important;
+            font-weight: bold;
+        }
+
+        .swiper-pagination {
+             z-index: 20 !important; /* Ensure pagination is above non-active slides */
+             bottom: 10px !important; /* Adjust position */
+        }
+
+        .swiper-pagination-bullet {
+            background: #ff6b8b !important;
+            opacity: 0.5 !important;
+            width: 12px !important;
+            height: 12px !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .swiper-pagination-bullet-active {
+            opacity: 1 !important;
+            background: #ff0095 !important;
+            transform: scale(1.2);
+        }
+
+
+        /* Footer/Networks */
+        .networks {
+            text-align: center;
+            width: 100%;
+            padding: 3rem 0;
+            background-color: #ffebf3;
+            margin-top: 4rem;
+        }
+
+        .networks i {
+            font-size: 3.5rem;
+            margin: 0 1.5rem;
+            color: #ff6b8b;
+            transition: all 0.3s ease;
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .networks i:hover {
+            color: #ff0095;
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* --- Popups & Overlay --- */
+
+        /* Overlay */
+        #overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent black */
+            z-index: 1000; /* Below popups but above everything else */
+        }
+
+        /* General Popup Styles */
+        .popup {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1001; /* Above overlay */
+            padding: 3rem;
+            text-align: center;
+            color: #333;
+            border: 5px solid #ffebf3;
+        }
+
+         /* Close Button for Popups */
+        .popup-close-btn {
+            position: absolute;
+            top: 1rem; /* Adjust as needed */
+            right: 1.5rem; /* Adjust as needed */
+            background: none;
+            border: none;
+            font-size: 3rem;
+            color: #ff6b8b;
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.2s ease;
+            line-height: 1; /* Helps vertical alignment */
+        }
+        .popup-close-btn:hover {
+            color: #ff0095;
+            transform: scale(1.1);
+        }
+
+
+        /* Product Popup Specific Styles */
+        #product-popup img {
+            max-width: 200px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border: 3px solid #ffebf3;
+        }
+
+        #product-popup h2 {
+            color: #ff6b8b;
+            margin-bottom: 1rem;
+            font-size: 2.4rem;
+        }
+
+        #product-popup p {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            font-size: 1.6rem;
+        }
+         #product-popup .price {
+             font-weight: bold;
+             color: #ff0095;
+             font-size: 1.8rem;
+             margin-bottom: 2rem;
+         }
+
+        #product-popup .prompt {
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        #popup-buttons button,
+        .action-button /* General class for action buttons */
+         {
+            padding: 1.2rem 2.5rem;
+            margin: 0 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        #popup-add-btn, #pay-button, #payment-submit-btn /* Added payment buttons */
+        {
+            background-color: #ff6b8b;
+            color: white;
+        }
+        #popup-add-btn:hover, #pay-button:hover, #payment-submit-btn:hover {
+            background-color: #ff4774;
+             transform: scale(1.05);
+        }
+
+        #popup-cancel-btn {
+            background-color: #eee;
+            color: #555;
+        }
+         #popup-cancel-btn:hover {
+            background-color: #ddd;
+             transform: scale(1.05);
+        }
+
+        /* Cart View */
+        #cart-view {
+            /* display: none; */ /* Controlled by JS now */
+            position: fixed;
+            top: 0;
+            right: 0; /* Positioned to the right */
+            width: 90%;
+            max-width: 400px; /* Max width */
+            height: 100%;
+            background-color: #ffebf3;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
+            z-index: 1001; /* Above overlay */
+            padding: 2rem;
+            overflow-y: auto; /* Allow scrolling if content overflows */
+            color: #ff0095;
+            border-left: 5px solid #ff6b8b;
+            transform: translateX(100%); /* Start off-screen */
+            transition: transform 0.4s ease-in-out;
+            display: flex; /* Use flexbox for layout */
+            flex-direction: column; /* Stack items vertically */
+        }
+
+        #cart-view.active {
+             transform: translateX(0); /* Slide in */
+        }
+
+        #cart-view h2 {
+            text-align: center;
+            color: #ff6b8b;
+            margin-bottom: 2.5rem;
+            font-size: 2.8rem;
+            border-bottom: 2px solid #ffc1dd;
+            padding-bottom: 1rem;
+        }
+
+        #cart-items-list {
+            margin-bottom: 2rem;
+            flex-grow: 1; /* Allow list to take available space */
+            overflow-y: auto; /* Scroll list if needed */
+        }
+
+        #cart-items-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 1rem;
+            border-bottom: 1px dashed #ffc1dd;
+            font-size: 1.5rem;
+        }
+         #cart-items-list li:last-child {
+             border-bottom: none;
+         }
+
+        #cart-items-list .item-name {
+            flex-grow: 1;
+            margin-right: 1rem;
+        }
+        #cart-items-list .item-price {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        #cart-view .empty-cart-msg {
+             text-align: center;
+             font-style: italic;
+             color: #ff6b8b;
+             margin-top: 3rem;
+         }
+
+
+
+
+         /* Style for the Pay Button Container */
+
+        #cart-actions {
+            padding: 2rem 0 1rem; /* Add some padding */
+            text-align: center; /* Center the button */
+            border-top: 2px solid #ffc1dd; /* Separator line */
+            margin-top: auto; /* Push to bottom if using flex */
+        }
+
+        #pay-button {
+            /* Inherits from .action-button */
+             display: none; /* Hidden by default, shown by JS */
+             width: 80%; /* Make button wider */
+             margin: 0 auto; /* Center block element */
+        }
+
+
+        #cart-close-btn {
+             /* Using .popup-close-btn styles */
+             position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+        }
+
+        /* --- Payment Popup --- */
+        #payment-popup {
+            /* Inherits general .popup styles */
+             max-width: 450px; /* Slightly narrower */
+        }
+         #payment-popup h2 {
+             color: #ff6b8b;
+             margin-bottom: 2rem;
+             font-size: 2.4rem;
+         }
+
+         #payment-form {
+             display: flex;
+             flex-direction: column;
+             gap: 1.5rem; /* Spacing between form elements */
+         }
+
+         #payment-form .form-group {
+             text-align: left;
+         }
+
+         #payment-form label {
+             display: block;
+             margin-bottom: 0.5rem;
+             font-weight: bold;
+             color: #555;
+             font-size: 1.4rem;
+         }
+
+         #payment-form input[type="text"] {
+             width: 100%;
+             padding: 1rem;
+             border: 2px solid #ffc1dd;
+             border-radius: 6px;
+             font-size: 1.5rem;
+             color: #333;
+         }
+         #payment-form input[type="text"]:focus {
+             outline: none;
+             border-color: #ff6b8b;
+             box-shadow: 0 0 5px rgba(255, 107, 139, 0.5);
+         }
+
+         /* Simple grid for expiry and CVC */
+          #payment-form .form-row {
+             display: flex;
+             gap: 1.5rem;
+         }
+         #payment-form .form-row .form-group {
+             flex: 1; /* Each takes half the space */
+         }
+
+         #payment-submit-btn {
+            /* Inherits from .action-button */
+            margin-top: 1.5rem; /* Space above button */
+            width: 100%;
+         }
+
+        /* --- Confirmation Popup --- */
+         #confirmation-popup {
+             /* Inherits general .popup styles */
+              max-width: 400px;
+              text-align: center;
+         }
+          #confirmation-popup h2 {
+             color: #ff6b8b;
+             margin-bottom: 1.5rem;
+             font-size: 2.4rem;
+         }
+          #confirmation-popup p {
+             font-size: 1.8rem;
+             color: #333;
+             margin-bottom: 2rem;
+         }
+          #confirmation-close-btn {
+             /* Style like popup-cancel-btn */
+             background-color: #eee;
+             color: #555;
+             padding: 1rem 2rem;
+             border: none;
+             border-radius: 8px;
+             font-size: 1.6rem;
+             font-weight: bold;
+             cursor: pointer;
+             transition: background-color 0.3s ease, transform 0.2s ease;
+         }
+          #confirmation-close-btn:hover {
+             background-color: #ddd;
+             transform: scale(1.05);
+         }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            html { font-size: 55%; } /* Adjust base font size */
+
+            header {
+                height: 8rem;
+                padding: 0 2rem;
+            }
+            .logo {
+                font-size: 3rem;
+            }
+             #cart-icon-container .bx-cart {
+                 font-size: 3rem;
+             }
+             #cart-count {
+                 width: 18px;
+                 height: 18px;
+                 font-size: 1rem;
+             }
+
+            .swiper-slide {
+                width: 250px !important;
+                height: 350px !important;
+            }
+
+            .swiper-slide-active .tranding-slide-img {
+                transform: scale(1.1);
+            }
+
+            .title h1 {
+                font-size: 2.8rem; /* Adjusted */
+            }
+
+             .popup { /* Adjust general popup padding */
+                 padding: 2rem;
+                 max-width: 90%;
+             }
+              #product-popup img {
+                  max-width: 150px;
+              }
+
+             #cart-view {
+                 max-width: 300px;
+                 padding: 1.5rem;
+             }
+             #cart-view h2 {
+                 font-size: 2.4rem;
+             }
+             .popup-close-btn, /* Adjust all popup close buttons */
+             #cart-close-btn {
+                 font-size: 2.5rem;
+                 top: 1rem;
+                 right: 1rem;
+             }
+
+             #pay-button {
+                 width: 90%;
+             }
+             #payment-form .form-row {
+                flex-direction: column; /* Stack expiry/cvc on small screens */
+                gap: 1.5rem; /* Maintain gap */
+             }
+        }
+
+         @media (max-width: 480px) {
+              html { font-size: 50%; } /* Further adjust base font size */
+               header {
+                  padding: 0 1.5rem;
+               }
+              .logo {
+                 font-size: 2.5rem;
+              }
+               .swiper-slide {
+                  width: 200px !important;
+                  height: 280px !important;
+              }
+               #popup-buttons button,
+               .action-button {
+                 padding: 1rem 2rem;
+                 font-size: 1.4rem;
+                 margin: 0.5rem; /* Adjust margin */
+               }
+               #popup-buttons {
+                   display: flex; /* Ensure buttons wrap */
+                   flex-wrap: wrap;
+                   justify-content: center;
+               }
+              #cart-view {
+                  max-width: 90%; /* Make it almost full width */
+              }
+               .networks i {
+                 width: 50px;
+                 height: 50px;
+                 font-size: 2.5rem;
+               }
+                #pay-button {
+                    width: 95%;
+                }
+         }
